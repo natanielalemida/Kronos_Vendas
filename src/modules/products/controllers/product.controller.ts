@@ -7,6 +7,10 @@ export class ProductController {
     return this.service.fetchProducts(textFilter);
   }
 
+  async fetchProductByBarcode(barcode: string) {
+    return this.service.fetchProductByBarcode(barcode);
+  }
+
   async fetchProductById(productCode: number) {
     return this.service.fetchProductById(productCode);
   }

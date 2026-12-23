@@ -62,19 +62,34 @@ export type UseSetupSalesProductEditorModalResult = {
   };
 };
 
+export type UseSalesBarcodeScannerResult = {
+  isProductInDraft: boolean;
+  isScannerVisible: boolean;
+  scannedProduct?: SalesEditableProduct;
+  handleClearScannedProduct: () => void;
+  handleCloseScanner: () => void;
+  handleOpenScanner: () => void;
+  handleScan: (barcode: string) => void;
+};
+
 export type UseSetupSalesProductsSelectionPageResult = {
   data: {
     isLoading: boolean;
     products: ProductListItem[];
     searchText: string;
-    selectedProduct?: ProductListItem;
+    selectedProduct?: SalesEditableProduct;
   };
   handlers: {
     handleCloseEditor: () => void;
+    handleCloseScanner: () => void;
     handleOpenEditor: (productCode: number) => void;
+    handleOpenScanner: () => void;
+    handleScan: (barcode: string) => void;
     handleSearchTextChange: (value: string) => void;
   };
   viewState: {
+    isEditingProduct: boolean;
+    isScannerVisible: boolean;
     shouldShowEditor: boolean;
     shouldShowEmptyState: boolean;
     shouldShowInitialLoader: boolean;

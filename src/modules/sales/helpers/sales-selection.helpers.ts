@@ -71,6 +71,21 @@ export function mapProductListItemToSelectedProduct(
   };
 }
 
+/**
+ * Keeps quantity, price and note already in the order, so scanning a product
+ * twice edits the existing item instead of resetting it.
+ */
+export function mergeScannedProductWithDraft(
+  product: ProductListItem,
+  draftProducts: ProdutoBodyCreateQtAndObsDto[],
+): SalesEditableProduct {
+  const draftProduct = draftProducts.find(
+    currentProduct => currentProduct.Codigo === product.Codigo,
+  );
+
+  return draftProduct ? {...product, ...draftProduct} : product;
+}
+
 export function sanitizeDecimalInput(value: string): number {
   const sanitizedValue = value.replace(',', '.').replace(/[^0-9.]/g, '');
   const parsedValue = Number.parseFloat(sanitizedValue);

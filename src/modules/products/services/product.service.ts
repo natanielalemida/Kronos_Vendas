@@ -9,6 +9,12 @@ export class ProductService {
     return result.data;
   }
 
+  async fetchProductByBarcode(
+    barcode: string,
+  ): Promise<ProductListItem | null> {
+    return this.repository.findProductByBarcode(barcode);
+  }
+
   async fetchProductById(productCode: number): Promise<ProductDetails | null> {
     return this.repository.getProductById(productCode);
   }

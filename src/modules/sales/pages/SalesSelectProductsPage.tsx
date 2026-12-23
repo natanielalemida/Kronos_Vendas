@@ -6,6 +6,7 @@ import {ActivityIndicator, FlatList, Text, View} from 'react-native';
 import Search from '@/modules/components/search';
 import {ProductCard} from '@/modules/products/components/ProductCard';
 import {colors} from '@/modules/styles';
+import {BarcodeScannerModal} from '@/shared/ui/barcode-scanner';
 
 import {SalesNavigatorHeaderButton} from '../components/SalesNavigatorHeaderButton';
 import {SalesProductEditorModal} from '../components/SalesProductEditorModal';
@@ -54,10 +55,18 @@ export function SalesSelectProductsPage() {
           placeholder="Pesquisar produtos..."
           value={data.searchText}
           onChangeText={handlers.handleSearchTextChange}
+          onScanPress={handlers.handleOpenScanner}
         />
       </View>
 
+      <BarcodeScannerModal
+        isVisible={viewState.isScannerVisible}
+        onClose={handlers.handleCloseScanner}
+        onScan={handlers.handleScan}
+      />
+
       <SalesProductEditorModal
+        isEditing={viewState.isEditingProduct}
         isVisible={viewState.shouldShowEditor}
         product={data.selectedProduct}
         onClose={handlers.handleCloseEditor}
