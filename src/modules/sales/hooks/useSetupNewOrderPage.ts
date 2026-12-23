@@ -16,10 +16,12 @@ import {
   SalesPageRoute,
 } from '../types/sales-navigation.types';
 import {UseSetupNewOrderPageResult} from '../types/sales-page.types';
+import {useSalesBarcodeScanner} from './useSalesBarcodeScanner';
 
 export function useSetupNewOrderPage(): UseSetupNewOrderPageResult {
   const navigation = useNavigation() as SalesPageNavigation;
   const route = useRoute() as SalesPageRoute;
+  const barcodeScanner = useSalesBarcodeScanner();
   const selectedCustomer = useAppStore(
     state => state.salesDraft.selectedCustomer,
   );
@@ -90,6 +92,7 @@ export function useSetupNewOrderPage(): UseSetupNewOrderPageResult {
   }, [draftProducts, handleOpenProductActions]);
 
   return {
+    barcodeScanner,
     customerSummary,
     hasSelectedCustomer: !!selectedCustomer,
     hasSelectedProducts: draftProducts.length > 0,

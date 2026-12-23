@@ -1,5 +1,7 @@
 import {CustomerListItemAddress} from '@/modules/customers/types/customer-list.types';
 
+import {UseSalesBarcodeScannerResult} from './sales-selection.types';
+
 export type SalesCustomerSummary = {
   id?: number;
   name?: string;
@@ -20,6 +22,7 @@ export type SalesProductListItem = {
 };
 
 export type UseSetupNewOrderPageResult = {
+  barcodeScanner: UseSalesBarcodeScannerResult;
   customerSummary: SalesCustomerSummary;
   hasSelectedCustomer: boolean;
   hasSelectedProducts: boolean;

@@ -1,4 +1,5 @@
 import {StyleSheet} from 'react-native';
+import {spacing} from '@/shared/theme';
 import {colors} from '../../styles';
 
 export const searchStyles = StyleSheet.create({
@@ -21,4 +22,8 @@ export const searchStyles = StyleSheet.create({
     color: colors.black,
   },
   clearButton: {},
+  scanButton: {
+    paddingHorizontal: spacing.xs,
+    paddingVertical: spacing.xxs,
+  },
 });

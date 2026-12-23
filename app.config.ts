@@ -18,6 +18,15 @@ export default () => ({
     plugins: [
       'expo-font',
       [
+        'expo-camera',
+        {
+          cameraPermission:
+            'Permita que o Kronos Vendas use a câmera para ler códigos de barras.',
+          microphonePermission: false,
+          recordAudioAndroid: false,
+        },
+      ],
+      [
         'expo-local-authentication',
         {
           faceIDPermission:

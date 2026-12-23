@@ -4027,6 +4027,7 @@ __metadata:
     eslint: ^8.19.0
     eslint-config-expo: ~7.1.2
     expo: ~51.0.0
+    expo-camera: ~15.0.16
     expo-constants: ~16.0.2
     expo-file-system: ~17.0.1
     expo-font: ~12.0.10
@@ -6602,6 +6603,17 @@ __metadata:
   peerDependencies:
     expo: "*"
   checksum: abf6afee29db1df356008b2260ecfd37eafdeeda989deeaf546d6c6857f82f71efe6d2f6e348d5bf0f077325f9ce2c8dad006ad5d8d2df35cdd9bf3dc15e714a
+  languageName: node
+  linkType: hard
+
+"expo-camera@npm:~15.0.16":
+  version: 15.0.16
+  resolution: "expo-camera@npm:15.0.16"
+  dependencies:
+    invariant: ^2.2.4
+  peerDependencies:
+    expo: "*"
+  checksum: 5bd41377c40f1be5caa9f94755b22da82afd7626a1d7f2cb2648a6dcd16cf9681d855fa59b16a01629749d59b24cf8f1984edd32dce45ba86fe4926d5645f0d1
   languageName: node
   linkType: hard
 

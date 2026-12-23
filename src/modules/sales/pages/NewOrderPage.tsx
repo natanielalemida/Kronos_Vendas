@@ -1,11 +1,20 @@
+import {Ionicons} from '@expo/vector-icons';
 import React, {useCallback} from 'react';
-import {FlatList, StatusBar, Text, View} from 'react-native';
+import {
+  FlatList,
+  StatusBar,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 
 import {ShowIf} from '@/modules/components/showIf';
 import {colors} from '@/modules/styles';
+import {BarcodeScannerModal} from '@/shared/ui/barcode-scanner';
 
 import {SalesActionButton} from '../components/SalesActionButton';
 import {SalesCustomerSummaryCard} from '../components/SalesCustomerSummaryCard';
+import {SalesProductEditorModal} from '../components/SalesProductEditorModal';
 import {SalesSelectedProductItem} from '../components/SalesSelectedProductItem';
 import {useSetupNewOrderPage} from '../hooks/useSetupNewOrderPage';
 import {newOrderPageStyles} from '../styles/newOrderPage.styles';
@@ -13,6 +22,7 @@ import {SalesProductListItem} from '../types/sales-page.types';
 
 export function NewOrderPage() {
   const {
+    barcodeScanner,
     customerSummary,
     hasSelectedCustomer,
     hasSelectedProducts,
@@ -52,7 +62,24 @@ export function NewOrderPage() {
                 customer={customerSummary}
                 onOpenHistory={handleOpenCustomerHistory}
               />
-              <Text style={newOrderPageStyles.sectionTitle}>Itens</Text>
+              <View style={newOrderPageStyles.sectionHeader}>
+                <Text style={newOrderPageStyles.sectionTitle}>Itens</Text>
+                <ShowIf condition={hasSelectedCustomer}>
+                  <TouchableOpacity
+                    accessibilityRole="button"
+                    style={newOrderPageStyles.scanButton}
+                    onPress={barcodeScanner.handleOpenScanner}>
+                    <Ionicons
+                      name="barcode-outline"
+                      size={20}
+                      color={colors.black}
+                    />
+                    <Text style={newOrderPageStyles.scanButtonLabel}>
+                      Código de barras
+                    </Text>
+                  </TouchableOpacity>
+                </ShowIf>
+              </View>
             </>
           }
           contentContainerStyle={newOrderPageStyles.itemsListContent}
@@ -65,6 +92,19 @@ export function NewOrderPage() {
           removeClippedSubviews
         />
       </View>
+
+      <BarcodeScannerModal
+        isVisible={barcodeScanner.isScannerVisible}
+        onClose={barcodeScanner.handleCloseScanner}
+        onScan={barcodeScanner.handleScan}
+      />
+
+      <SalesProductEditorModal
+        isEditing={barcodeScanner.isProductInDraft}
+        isVisible={!!barcodeScanner.scannedProduct}
+        product={barcodeScanner.scannedProduct}
+        onClose={barcodeScanner.handleClearScannedProduct}
+      />
 
       <View style={newOrderPageStyles.footer}>
         <View
